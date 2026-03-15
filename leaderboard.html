@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Leaderboard</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<h1>Top Freelancers</h1>
+
+<ul id="list"></ul>
+
+<script>
+
+async function loadLeaderboard(){
+
+let res=await fetch("http://localhost:3000/leaderboard")
+
+let data=await res.json()
+
+let list=document.getElementById("list")
+
+data.forEach(u=>{
+
+list.innerHTML+=`<li>${u.email} - ${u.score}</li>`
+
+})
+
+}
+
+loadLeaderboard()
+
+</script>
+
+</body>
+
+</html>

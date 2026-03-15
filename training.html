@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Training</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<header>
+
+<h1>AI Coach Training</h1>
+
+<a href="index.html">Home</a>
+
+</header>
+
+<section class="hero">
+
+<h2>Client Conversation Practice</h2>
+
+<p>Client: Hello, I need a website for my shop. What is your price?</p>
+
+<textarea id="reply" placeholder="Write your reply here..." rows="6"></textarea>
+
+<br>
+
+<button onclick="checkReply()">Submit Reply</button>
+
+<p id="result"></p>
+
+</section>
+
+<script>
+
+async function checkReply(){
+
+let reply = document.getElementById("reply").value
+
+let response = await fetch("http://localhost:3000/analyze",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({message:reply})
+
+})
+
+let data = await response.json()
+
+document.getElementById("result").innerText =
+"Score: " + data.score + "/100\n\nFeedback:\n" + data.feedback.join("\n")
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Freelancer Dashboard</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body class="dashboard-bg">
+
+<div class="dashboard-overlay fade">
+
+<h1 class="dashboard-title">
+Freelancer Training Dashboard
+</h1>
+
+<div class="profile-card">
+
+<h3 id="username">Freelancer</h3>
+
+<p>Email: <span id="useremail"></span></p>
+
+<p>Earnings: $120</p>
+
+</div>
+
+<div class="notification">
+
+New Client Project Available 🚀
+
+</div>
+
+<h3 style="color:white;text-align:center;">Your Communication Score</h3>
+
+<div class="progress">
+
+<div class="progress-bar"></div>
+
+</div>
+
+<br><br>
+
+<div class="dashboard-grid">
+
+<div class="card">
+
+<h3>AI Training</h3>
+
+<p>Improve client communication</p>
+
+<button onclick="location.href='training.html'">
+Start Training
+</button>
+
+</div>
+
+
+<div class="card">
+
+<h3>Client Projects</h3>
+
+<p>Talk with real simulated clients</p>
+
+<button onclick="location.href='clients.html'">
+View Clients
+</button>
+
+</div>
+
+
+<div class="card">
+
+<h3>Leaderboard</h3>
+
+<p>See top freelancer scores</p>
+
+<button onclick="location.href='leaderboard.html'">
+Leaderboard
+</button>
+
+</div>
+
+
+<div class="card">
+
+<h3>Messages</h3>
+
+<p>Client conversation history</p>
+
+<button onclick="location.href='chat.html'">
+Open Chat
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let email=localStorage.getItem("user")
+
+document.getElementById("useremail").innerText=email
+
+</script>
+
+</body>
+
+</html>

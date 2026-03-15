@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Login</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body class="page-bg">
+
+<div class="overlay">
+
+<div class="auth-box fade">
+
+<h2>Login</h2>
+
+<input id="email" placeholder="Email">
+
+<input id="password" type="password" placeholder="Password">
+
+<button onclick="login()">Login</button>
+
+<p id="msg"></p>
+
+<p>
+
+New user?
+
+<a href="signup.html">Signup</a>
+
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+async function login(){
+
+let email=document.getElementById("email").value
+let password=document.getElementById("password").value
+
+let res=await fetch("http://localhost:3000/login",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({email,password})
+
+})
+
+let data=await res.json()
+
+if(data.success){
+
+localStorage.setItem("user",email)
+
+window.location.href="welcome.html"
+
+}else{
+
+document.getElementById("msg").innerText="Login Failed"
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>

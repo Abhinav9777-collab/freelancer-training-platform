@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Signup</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body class="page-bg">
+
+<div class="overlay">
+
+<div class="auth-box fade">
+
+<h2>Create Account</h2>
+
+<input id="name" placeholder="Full Name">
+
+<input id="email" placeholder="Email">
+
+<button onclick="sendOTP()">Send OTP</button>
+
+<p id="timer"></p>
+
+<input id="otp" placeholder="Enter OTP">
+
+<input id="password" type="password" placeholder="Create Password">
+
+<button onclick="verifyOTP()">Create Account</button>
+
+<button id="resend" onclick="sendOTP()" disabled>
+Resend OTP
+</button>
+
+<p id="msg"></p>
+
+<p>
+
+Already have account?
+
+<a href="login.html">Login</a>
+
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+let otpTimer=60
+let timerInterval
+
+function startTimer(){
+
+document.getElementById("resend").disabled=true
+
+timerInterval=setInterval(()=>{
+
+otpTimer--
+
+document.getElementById("timer").innerText=
+"Resend OTP in "+otpTimer+" seconds"
+
+if(otpTimer<=0){
+
+clearInterval(timerInterval)
+
+document.getElementById("resend").disabled=false
+
+document.getElementById("timer").innerText=
+"You can resend OTP"
+
+}
+
+},1000)
+
+}
+
+async function sendOTP(){
+
+let email=document.getElementById("email").value
+
+let res=await fetch("http://localhost:3000/sendOTP",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({email})
+
+})
+
+let data=await res.json()
+
+if(data.exists){
+
+document.getElementById("msg").innerText=
+"Email already registered"
+
+return
+
+}
+
+alert("OTP sent to your email")
+
+otpTimer=60
+startTimer()
+
+}
+
+async function verifyOTP(){
+
+let name=document.getElementById("name").value
+let email=document.getElementById("email").value
+let password=document.getElementById("password").value
+let otp=document.getElementById("otp").value
+
+let res=await fetch("http://localhost:3000/verifyOTP",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({name,email,password,otp})
+
+})
+
+let data=await res.json()
+
+if(data.success){
+
+localStorage.setItem("user",email)
+
+window.location.href="welcome.html"
+
+}else{
+
+document.getElementById("msg").innerText="Invalid OTP"
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>

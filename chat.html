@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Client Chat</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Client Conversation</h1>
+
+<a href="clients.html">Back to Projects</a>
+
+</header>
+
+<section class="hero">
+
+<h2 id="projectTitle"></h2>
+
+<p id="clientMsg"></p>
+
+<textarea id="reply" placeholder="Write your proposal here..." rows="6"></textarea>
+
+<br>
+
+<button onclick="sendMessage()">Send Proposal</button>
+
+<p id="result"></p>
+
+</section>
+
+<script>
+
+const project = localStorage.getItem("project")
+const budget = localStorage.getItem("budget")
+
+document.getElementById("projectTitle").innerText = project
+
+document.getElementById("clientMsg").innerText =
+"Client: I need help with " + project + ". My budget is $" + budget
+
+
+async function sendMessage(){
+
+let reply = document.getElementById("reply").value.toLowerCase()
+
+let score = 0
+
+let feedback = []
+
+
+if(reply.includes("hello") || reply.includes("hi")){
+
+score += 30
+
+}else{
+
+feedback.push("Start with a greeting like Hello.")
+
+}
+
+
+if(reply.includes("?")){
+
+score += 30
+
+}else{
+
+feedback.push("Ask the client about project details.")
+
+}
+
+
+if(reply.length > 30){
+
+score += 40
+
+}else{
+
+feedback.push("Write more details in your proposal.")
+
+}
+
+
+let result = "Proposal Score: " + score + "/100"
+
+
+if(score >= 80){
+
+result += "\n\nAI Client Simulation Unlocked!"
+
+}
+
+
+if(feedback.length > 0){
+
+result += "\n\nSuggestions:\n" + feedback.join("\n")
+
+}
+
+
+document.getElementById("result").innerText = result
+
+
+let user = localStorage.getItem("user")
+
+await fetch("http://localhost:3000/updateScore",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+
+email:user,
+
+score:score
+
+})
+
+})
+
+
+}
+
+</script>
+
+</body>
+
+</html>

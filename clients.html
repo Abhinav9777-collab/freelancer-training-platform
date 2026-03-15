@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Client Projects</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Available Client Projects</h1>
+
+<nav>
+
+<a href="dashboard.html">Dashboard</a>
+<a href="training.html">Training</a>
+<a href="leaderboard.html">Leaderboard</a>
+
+</nav>
+
+</header>
+
+<section class="features" id="clientList">
+
+</section>
+
+<script>
+
+const clients = [
+
+{project:"Logo Design",client:"Startup Brand",budget:50},
+
+{project:"Website Development",client:"Online Shop",budget:300},
+
+{project:"Landing Page",client:"Local Business",budget:120},
+
+{project:"Blog Writing",client:"Marketing Agency",budget:40},
+
+{project:"Mobile App UI",client:"Tech Company",budget:200},
+
+{project:"Ecommerce Website",client:"Retail Store",budget:500},
+
+{project:"WordPress Website",client:"Agency",budget:250},
+
+{project:"SEO Article Writing",client:"Blog Network",budget:60},
+
+{project:"Portfolio Website",client:"Photographer",budget:150},
+
+{project:"Social Media Design",client:"Influencer",budget:80}
+
+]
+
+const container = document.getElementById("clientList")
+
+clients.forEach((c,i)=>{
+
+container.innerHTML += `
+
+<div class="card">
+
+<h3>${c.project}</h3>
+
+<p>Client: ${c.client}</p>
+
+<p>Budget: $${c.budget}</p>
+
+<button onclick="sendProposal('${c.project}',${c.budget})">
+
+Send Proposal
+
+</button>
+
+</div>
+
+`
+
+})
+
+function sendProposal(project,budget){
+
+localStorage.setItem("project",project)
+
+localStorage.setItem("budget",budget)
+
+window.location.href="chat.html"
+
+}
+
+</script>
+
+</body>
+
+</html>
