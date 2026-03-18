@@ -1,97 +1,30 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 
 <head>
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillClient</title>
 
-<title>Freelance AI Trainer</title>
+<script>
 
-<link rel="stylesheet" href="css/style.css">
+let user = localStorage.getItem("user")
+
+if(user){
+
+window.location.href="dashboard.html"
+
+}else{
+
+window.location.href="login.html"
+
+}
+
+</script>
 
 </head>
 
 <body>
 
-<header>
-
-<h1>Freelance AI Trainer</h1>
-
-<nav>
-<a href="#">Home</a>
-<a href="training.html">Training</a>
-<a href="clients.html">Projects</a>
-</nav>
-
-</header>
-
-<section class="hero">
-
-<h2>Master Freelancing Conversations with AI</h2>
-
-<p>
-Practice real client conversations, improve your communication
-skills and unlock AI client simulations.
-</p>
-
-<button onclick="window.location.href='dashboard.html'">
-Enter Platform
-</button>
-
-</section>
-
-<section class="features">
-
-<div class="card">
-
-<h3>AI Coach</h3>
-
-<p>
-Learn professional communication with intelligent AI feedback.
-</p>
-
-</div>
-
-<div class="card">
-
-<h3>Real Practice</h3>
-
-<p>
-Practice real freelancing scenarios before talking to real clients.
-</p>
-
-</div>
-
-<div class="card">
-
-<h3>Score System</h3>
-
-<p>
-Improve your communication score and unlock advanced levels.
-</p>
-
-</div>
-
-<div class="card">
-
-<h3>AI Client</h3>
-
-<p>
-Top scoring users unlock real AI client conversations.
-</p>
-
-</div>
-
-</section>
-
-<footer>
-
-<p>© 2026 Freelance AI Trainer</p>
-
-</footer>
-
-<script src="js/script.js"></script>
-
 </body>
+
 </html>
